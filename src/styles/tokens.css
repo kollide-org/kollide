@@ -56,6 +56,13 @@
   --highlight-soft: #d6eceb;
   --highlight-soft-foreground: #1d5c64;
 
+  /* Neighbourhood postcards: soft tints from the floral palette. */
+  --postcard-1: #d6eceb;
+  --postcard-2: #fbe3ea;
+  --postcard-3: #e2f0d3;
+  --postcard-4: #dceef8;
+  --postcard-5: #f3e3c3;
+
   /* Lines */
   --border: #dccfbb;
   --input: #917f77;
@@ -128,6 +135,12 @@
   --highlight-foreground: #2a1d05;
   --highlight-soft: #2f2614;
   --highlight-soft-foreground: #f3d496;
+
+  --postcard-1: #1a2827;
+  --postcard-2: #2d1c21;
+  --postcard-3: #1e281b;
+  --postcard-4: #1a2330;
+  --postcard-5: #2c2517;
 
   --border: #26262a;
   --input: #77736d;

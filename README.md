@@ -225,6 +225,8 @@ Kollide opens one city at a time. Members and hosts choose a city, then a locali
 
 Other cities show as "Coming soon". To open one, add its localities and set `open: true` in the same file.
 
+Home has "Coming up, by neighbourhood": a postcard for each of the six areas with the most plans, with a small line drawing and how many are tonight or coming up. Choosing one shows only that area's events in the feed (`/app?area=Indiranagar`), with "Show every area" to go back.
+
 ## Languages
 
 Members add any of about 80 languages, Indian ones first, then languages from around the world, including sign languages. Each one is Fluent, Conversational or Learning. The profile card reads "Speaks English and Kannada · gets by in Hindi", with "Learning Spanish" as a separate badge, which gives people something to ask about. At least one language must be one the member can already chat in. The list is in `src/services/types/languages.ts`.
@@ -242,6 +244,12 @@ The same rules are checked by the form and the services, in `src/domain/prompts.
 ## Editing a profile
 
 `/app/profile/edit`, from "Edit profile" on your profile, changes your area, languages with levels, prompts, interests and work after sign-up. It uses the same pickers and the same checks as onboarding. Photos are changed during onboarding only, for now.
+
+## Theme
+
+Light is floral: cherry rose, dusty rose and antique white, with colours from a spring coastline. Sea teal is the second accent (reliability chips, squad rings, highlight tags); sky, new grass and blossom pink are soft washes. Dark is Velvet black: a near-black ground with Kollide's pink and champagne gold. Every text pair passes WCAG AA in both. All colours are in `src/styles/tokens.css`.
+
+Cherry blossom petals drift down every page except the admin tools (`src/components/ambient/blossom-fall.tsx`). They never take a click, screen readers skip them, only transform is animated, and they are hidden for anyone who asks for reduced motion.
 
 ## Time
 

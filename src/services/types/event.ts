@@ -136,6 +136,8 @@ export interface EventFilters {
   date?: DateFilter
   /** Parts of the city. With hundreds of localities, filters work by zone. */
   zones?: Zone[]
+  /** One locality, as chosen from a neighbourhood postcard. */
+  area?: Area
   categories?: EventCategory[]
   price?: PriceFilter
   womenOnly?: boolean

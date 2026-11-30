@@ -32,3 +32,12 @@ describe('event filters in the address', () => {
     expect(toggleInList(['a'], 'a')).toBeUndefined()
   })
 })
+
+describe('the area filter', () => {
+  it('round-trips one locality through the address', () => {
+    const params = filtersToParams({ area: 'Indiranagar' })
+    expect(params.toString()).toBe('area=Indiranagar')
+    expect(filtersFromParams(params)).toEqual({ area: 'Indiranagar' })
+    expect(countFilters({ area: 'Indiranagar' })).toBe(1)
+  })
+})

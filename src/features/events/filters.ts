@@ -1,4 +1,4 @@
-import { EVENT_CATEGORIES, ZONES } from '@/services/types'
+import { AREA_MAX_LENGTH, EVENT_CATEGORIES, ZONES } from '@/services/types'
 import type { DateFilter, EventCategory, EventFilters, GroupSizeFilter, PriceFilter, Zone } from '@/services'
 
 /**
@@ -26,6 +26,7 @@ export function filtersFromParams(params: URLSearchParams): EventFilters {
   const price = oneOf(params.get('price'), PRICES)
   const groupSize = oneOf(params.get('size'), SIZES)
   const hubId = params.get('hub')
+  const area = params.get('area')?.trim().slice(0, AREA_MAX_LENGTH)
   if (date) filters.date = date
   if (zones) filters.zones = zones
   if (categories) filters.categories = categories
@@ -33,6 +34,7 @@ export function filtersFromParams(params: URLSearchParams): EventFilters {
   if (groupSize) filters.groupSize = groupSize
   if (params.get('women') === '1') filters.womenOnly = true
   if (hubId) filters.hubId = hubId
+  if (area) filters.area = area
   return filters
 }
 
@@ -45,6 +47,7 @@ export function filtersToParams(filters: EventFilters): URLSearchParams {
   if (filters.groupSize) params.set('size', filters.groupSize)
   if (filters.womenOnly) params.set('women', '1')
   if (filters.hubId) params.set('hub', filters.hubId)
+  if (filters.area) params.set('area', filters.area)
   return params
 }
 
@@ -57,7 +60,8 @@ export function countFilters(filters: EventFilters): number {
     (filters.price ? 1 : 0) +
     (filters.groupSize ? 1 : 0) +
     (filters.womenOnly ? 1 : 0) +
-    (filters.hubId ? 1 : 0)
+    (filters.hubId ? 1 : 0) +
+    (filters.area ? 1 : 0)
   )
 }
 

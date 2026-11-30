@@ -5,7 +5,7 @@ import { bengaluruClock, fromBengaluru } from '@/domain/time'
 import { ServiceError } from '../errors'
 import type { EventService } from '../interfaces'
 import type { EventDraft, EventFilters, User, Zone } from '../types'
-import { OPEN_CITY } from '../types'
+import { areaKey, OPEN_CITY } from '../types'
 
 import { getDb, saveDb, type Db, type EventRecord } from './db'
 import { notify, notifyAdmins } from './notify'
@@ -44,6 +44,7 @@ function matchesDate(event: EventRecord, filter: EventFilters['date'], at: Date)
 function matches(event: EventRecord, filters: EventFilters, at: Date): boolean {
   if (!matchesDate(event, filters.date, at)) return false
   if (filters.zones?.length && !filters.zones.includes(event.zone)) return false
+  if (filters.area && areaKey(filters.area) !== areaKey(event.area)) return false
   if (filters.categories?.length && !filters.categories.includes(event.category)) return false
   if (filters.womenOnly && !event.womenOnly) return false
   if (filters.hubId && event.hubId !== filters.hubId) return false

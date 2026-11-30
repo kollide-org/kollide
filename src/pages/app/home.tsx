@@ -1,4 +1,4 @@
-import { CalendarSearch, UsersRound } from 'lucide-react'
+import { CalendarSearch, UsersRound, X } from 'lucide-react'
 import { useState } from 'react'
 import { useSearchParams } from 'react-router'
 
@@ -11,6 +11,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { EventCard, EventCardSkeleton } from '@/features/events/components/event-card'
 import { EventFilterBar } from '@/features/events/components/event-filters'
 import { HubSection } from '@/features/events/components/hub-section'
+import { NeighbourhoodPostcards } from '@/features/events/components/neighbourhood-postcards'
 import { countFilters, filtersFromParams, filtersToParams } from '@/features/events/filters'
 import { useActiveHub, useEvents } from '@/features/events/queries'
 import { SquadCard } from '@/features/squads/components/squad-card'
@@ -107,9 +108,18 @@ function Feed() {
         <EventFilterBar filters={filters} onChange={change} resultCount={events && !isPlaceholderData ? events.length : null} />
       </div>
 
-      <p className="mt-5 text-sm text-muted-foreground" aria-live="polite">
-        {events ? `${events.length} ${events.length === 1 ? 'event' : 'events'}` : 'Loading events…'}
-      </p>
+      <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <p className="text-sm text-muted-foreground" aria-live="polite">
+          {events ? `${events.length} ${events.length === 1 ? 'event' : 'events'}` : 'Loading events…'}
+          {filters.area ? ` in ${filters.area}` : ''}
+        </p>
+        {filters.area ? (
+          <Button variant="ghost" size="sm" className="h-9 rounded-full" onClick={() => change({ ...filters, area: undefined })}>
+            <X aria-hidden="true" />
+            Show every area
+          </Button>
+        ) : null}
+      </div>
 
       <div className="mt-5">
         {isPending ? (
@@ -174,6 +184,7 @@ export function Component() {
 
       <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-16 md:gap-20">
         <Hub />
+        <NeighbourhoodPostcards />
         <Squads />
         <Feed />
       </div>
