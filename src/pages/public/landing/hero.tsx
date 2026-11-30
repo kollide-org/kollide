@@ -82,7 +82,7 @@ export function Hero() {
               <div className="size-full animate-drift-a bg-[radial-gradient(75%_55%_at_35%_30%,var(--brand-cherry),transparent_75%)] opacity-55 dark:opacity-45" />
             </div>
             <div className="rise-in absolute inset-0" style={step(4)}>
-              <div className="size-full animate-drift-b bg-[radial-gradient(70%_60%_at_68%_70%,var(--brand-dusty),transparent_75%)] opacity-60 dark:opacity-45" />
+              <div className="size-full animate-drift-b bg-[radial-gradient(70%_60%_at_68%_70%,var(--brand-sea),transparent_75%)] opacity-45 dark:opacity-35" />
             </div>
           </m.div>
 

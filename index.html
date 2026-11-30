@@ -20,7 +20,7 @@
           var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
           if (dark) {
             document.documentElement.classList.add('dark')
-            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#1e1719')
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0c0c0d')
           }
         } catch (e) {}
       })()
@@ -28,11 +28,11 @@
     <style>
       /* The page colour, set before any stylesheet loads, so dark mode never flashes white. */
       html { background: #f0e7d8; }
-      html.dark { background: #1e1719; }
+      html.dark { background: #0c0c0d; }
       /* The wordmark loader, drawn before any script runs. It fades in only if loading takes a moment. */
       @font-face { font-family: 'Gloock'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/gloock-latin-400.woff2') format('woff2'); }
       .kw-splash { position: fixed; inset: 0; display: grid; place-items: center; background: #f0e7d8; color: #a63a50; animation: kw-in 400ms ease-out 450ms both; }
-      html.dark .kw-splash { background: #1e1719; color: #e58fa0; }
+      html.dark .kw-splash { background: #0c0c0d; color: #e58fa0; }
       .kw { display: inline-flex; font-family: 'Gloock', Georgia, serif; font-size: 3rem; line-height: 1; letter-spacing: -0.01em; }
       .kw-k { display: inline-block; transform-origin: 50% 80%; animation: kw-k 2.8s cubic-bezier(0.45, 0, 0.55, 1) 450ms infinite both; }
       .kw-rest { display: inline-block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
