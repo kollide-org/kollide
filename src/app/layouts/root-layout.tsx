@@ -1,10 +1,13 @@
 import { lazy, Suspense } from 'react'
-import { Outlet, ScrollRestoration } from 'react-router'
+import { Outlet, ScrollRestoration, useLocation } from 'react-router'
+
+import { BlossomFall } from '@/components/ambient/blossom-fall'
 
 // The role switcher is only ever bundled into development builds.
 const RoleSwitcher = import.meta.env.DEV ? lazy(() => import('@/dev/role-switcher')) : null
 
 export function RootLayout() {
+  const { pathname } = useLocation()
   return (
     <>
       <a
@@ -14,6 +17,8 @@ export function RootLayout() {
         Skip to content
       </a>
       <Outlet />
+      {/* The admin tools stay plain. */}
+      {pathname.startsWith('/admin') ? null : <BlossomFall />}
       <ScrollRestoration />
       {RoleSwitcher ? (
         <Suspense fallback={null}>
