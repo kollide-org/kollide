@@ -52,9 +52,9 @@ function inHours(now: Date, hours: number): Date {
 
 /** The next New Year's Eve that is still at least two days away. */
 function nextNewYearsEve(now: Date, hour: number, minute = 0): Date {
-  const eve = new Date(now.getFullYear(), 11, 31, hour, minute, 0, 0)
-  if (eve.getTime() - now.getTime() < 48 * HOUR) eve.setFullYear(eve.getFullYear() + 1)
-  return eve
+  const year = bengaluruClock(now).year
+  const eve = fromBengaluru(year, 11, 31, hour, minute)
+  return eve.getTime() - now.getTime() < 48 * HOUR ? fromBengaluru(year + 1, 11, 31, hour, minute) : eve
 }
 
 interface EventSpec {
