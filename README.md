@@ -2,7 +2,7 @@
 
 The frontend for Kollide version 1, a social events platform for Bengaluru. People find an event, then host it or join it with a small group of verified people. Kollide is not a dating app.
 
-This repository is the frontend only. There is no backend yet. All data will come from a typed mock layer that can be swapped for real services without changing any component.
+This repository holds the frontend and the backend. The frontend runs on a typed mock layer by default. The backend is Supabase (Postgres, Auth, Row Level Security) in `supabase/` and one Cloudflare Worker in `workers/api/`; its plan and rules are in `docs/backend/`. Connecting the two is in progress: `docs/backend/frontend-gap-map.md` lists, for every service method, what the backend already supports and what it still needs.
 
 ## Status
 
@@ -43,6 +43,18 @@ The site runs at `http://localhost:5173`.
 | `npm test` | Runs the unit tests for the rules and the mock services |
 | `npm run placeholders` | Redraws the placeholder artwork in `public/assets` from the seed data |
 | `npm run cn` | Regenerates `src/lib/cn-tables.ts` (see "Class merging") |
+| `npm run typecheck` | Type-checks the frontend |
+| `npm run db:start` / `db:stop` / `db:reset` | Starts, stops or resets the local Supabase stack (reset also runs the demo seed) |
+| `npm run db:test` | pgTAP tests (`supabase/tests`) |
+| `npm run db:rls` | Fails if any table in `public` has Row Level Security off |
+| `npm run db:race` | Two sessions race for the last seat; and a double check-in scan |
+| `npm run db:types` | Regenerates `src/types/database.ts` after a migration |
+| `npm run db:restore-test` | Backup drill: dump, encrypt, decrypt, restore into a scratch database, compare (`docs/backend/RESTORE.md`) |
+| `npm run worker:dev` / `worker:test` / `worker:typecheck` | The Cloudflare Worker in `workers/api` |
+| `npm run e2e` | Playwright end-to-end tests against the local stack. They were written for earlier pages and need rewriting for the current ones |
+| `npm run check:bundle` | Fails if the built frontend contains a service key or a server secret name |
+| `npm run check:dns -- auth.<domain> mail.<domain>` | SPF, DKIM and DMARC check for the sending domains (`docs/backend/EMAIL_DNS.md`) |
+| `npm run load:join` | 50 simultaneous join requests on one event: no overbooking (`docs/backend/LAUNCH_CHECKLIST.md`) |
 
 ## Stack
 
@@ -311,6 +323,10 @@ Put the flag in a `.env.local` file or in the build environment. To connect a re
 **Seed images.** The covers, hub artwork and avatars in `public/assets` are placeholder artwork drawn from the brand palette by `npm run placeholders`: soft pools of colour and grain, with no shapes in them. They stand in for generated photographs. To swap in real images, add the files and change `IMAGE_EXTENSION` in `src/services/mock/seed/assets.ts`.
 
 The page at `/dev/data` shows the seed data read through the real hooks.
+
+**The real services.** `src/services/real` is not connected yet: every method there rejects with "not implemented", so a build with `VITE_SERVICES=real` cannot sign anyone in. Keep `VITE_SERVICES=mock` (or unset) for any deployed preview until the real services are written. `src/types/database.ts` holds the database types generated from the migrations (`npm run db:types`).
+
+**Security headers.** `npm run build` writes the Content-Security-Policy to `dist/_headers` (`scripts/build-headers.mjs`), using `VITE_SUPABASE_URL`, `VITE_API_URL` and `VITE_MEDIA_URL`. The policy forbids inline scripts, so the theme is applied before first paint by `public/theme-init.js`.
 
 ## Class merging
 
