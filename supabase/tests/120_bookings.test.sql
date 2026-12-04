@@ -113,7 +113,10 @@ reset role; select pg_temp.act_as(4);
 select throws_ok(format('select public.request_to_join(%L)', :'women'), 'P0001', 'women_only', 'a man CANNOT join a women-only event');
 reset role; select pg_temp.act_as(5);
 select throws_ok(format('select public.request_to_join(%L)', :'women'), 'P0001', 'women_only', 'women-only means woman: a non-binary person is refused');
-reset role; select pg_temp.act_as(3);
+reset role;
+-- Meera's seeded birthday makes her 30 from Nov 2026: pin her at 29 relative to today.
+update public.profile_private set date_of_birth = (current_date - interval '29 years 6 months')::date where id = '00000000-0000-4000-8000-000000000003';
+select pg_temp.act_as(3);
 select is((public.request_to_join(:'women') ->> 'status'), 'requested', 'a woman CAN join a women-only event');
 select throws_ok(format('select public.request_to_join(%L)', :'age30'), 'P0001', 'age_not_allowed', 'a 29-year-old CANNOT join a 30+ event');
 reset role; select pg_temp.act_as(4);
