@@ -37,6 +37,7 @@ const MEMBER_UPDATES: NotificationKind[] = [
   'payment',
   'refund',
   'account',
+  'photo_consent',
 ]
 /** Plans that are over whatever the clock says. Anything else stays upcoming until its event ends. */
 const ENDED = new Set(['no_show', 'cancelled', 'refunded'])
@@ -174,7 +175,13 @@ function Updates() {
                 <Icon className="size-4.5" aria-hidden="true" />
               </span>
               <span className="min-w-0">
-                <span className="block font-semibold">{item.title}</span>
+                {item.href && item.kind === 'photo_consent' ? (
+                  <AppLink to={item.href} className="block font-semibold underline-offset-4 hover:underline">
+                    {item.title}
+                  </AppLink>
+                ) : (
+                  <span className="block font-semibold">{item.title}</span>
+                )}
                 <span className="block text-sm text-muted-foreground">
                   {item.body} · {formatAgo(item.createdAt)}
                 </span>

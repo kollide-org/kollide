@@ -13,6 +13,8 @@ export type NotificationKind =
   | 'refund'
   | 'feedback_open'
   | 'connection'
+  /** People in your photos are asked once per roll whether their face may show. */
+  | 'photo_consent'
   | 'host_application'
   | 'event_review'
   | 'account'

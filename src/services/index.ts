@@ -42,6 +42,7 @@ export const paymentService = lazy('paymentService')
 export const adminService = lazy('adminService')
 export const notificationService = lazy('notificationService')
 export const settingsService = lazy('settingsService')
+export const memoryService = lazy('memoryService')
 
 /** Development helpers for the role switcher and the mock sign-in screens. */
 export interface DevTools {

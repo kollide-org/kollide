@@ -18,3 +18,8 @@ export function coverUrl(slug: string): string {
 export function hubArtworkUrl(slug: string): string {
   return `/assets/hubs/${slug}.${IMAGE_EXTENSION}`
 }
+
+/** A photo in a past event's Shared Roll. `index` counts from 0. */
+export function rollPhotoUrl(eventId: string, index: number): string {
+  return `/assets/moments/${eventId}-${index + 1}.${IMAGE_EXTENSION}`
+}

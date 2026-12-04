@@ -132,6 +132,16 @@ const PRIVACY_ROWS: { key: keyof PrivacySettings; title: string; description: st
     title: 'Let people I meet ask to meet again',
     description: 'After an event, guests can say they’d like to see you again. Off, they won’t be offered the choice for you.',
   },
+  {
+    key: 'openBook',
+    title: 'Open book',
+    description: 'Show your Evenings and chapters to everyone on Kollide. Off, only people you’ve met, connections, and hosts you’ve asked to join see them.',
+  },
+  {
+    key: 'womenSeeMore',
+    title: 'Women see more',
+    description: 'Only women see more than your card. Everyone else sees just the card, unless you’re connected.',
+  },
 ]
 
 const TOPICS: { key: NotificationTopic; title: string; description: string }[] = [

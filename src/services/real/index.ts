@@ -27,4 +27,5 @@ export const realServices: Services = {
   adminService: notImplemented('adminService'),
   notificationService: notImplemented('notificationService'),
   settingsService: notImplemented('settingsService'),
+  memoryService: notImplemented('memoryService'),
 }

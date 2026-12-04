@@ -4,6 +4,7 @@ import { mockAdminService } from './admin'
 import { mockAuthService } from './auth'
 import { mockBookingService } from './booking'
 import { mockEventService } from './event'
+import { mockMemoryService } from './memory'
 import { mockNotificationService } from './notification'
 import { mockPaymentService } from './payment'
 import { mockProfileService } from './profile'
@@ -25,4 +26,5 @@ export const mockServices: Services = {
   adminService: mockAdminService,
   notificationService: mockNotificationService,
   settingsService: mockSettingsService,
+  memoryService: mockMemoryService,
 }

@@ -14,6 +14,7 @@ import { DB_VERSION, type Db, type EventRecord } from '../db'
 import { AVATAR_VARIANTS, avatarUrl } from './assets'
 import { buildEvents, buildHubs, seedZone } from './events'
 import { PEOPLE, PICK_BANK, PROMPT_BANK, TWO_TRUTHS_BANK, type SeedPerson } from './people'
+import { seedMemories } from './memories'
 import { createRandom } from './random'
 
 type Random = ReturnType<typeof createRandom>
@@ -93,6 +94,8 @@ export function buildSeed(now: Date): Db {
     refunds: [],
     credits: [],
     notifications: [],
+    rollPhotos: [],
+    evenings: [],
     settings: {},
   }
 
@@ -624,6 +627,8 @@ export function buildSeed(now: Date): Db {
   notify('u01', 'host_application', 'Two host applications are waiting', 'Divya and Nikhil have applied to host.', '/admin', 20)
   notify('u01', 'account', 'A new safety report needs review', 'Reported after “Quiz night at the brewery”.', '/admin/reports', 6 * 24)
   notify('u01', 'event_review', 'An event is waiting for approval', 'Karaoke night at mine, hosted by Sneha.', '/admin/events', 22)
+
+  seedMemories(db, now)
 
   return db
 }

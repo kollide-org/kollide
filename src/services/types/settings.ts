@@ -4,6 +4,10 @@ export interface PrivacySettings {
   showOnEventCards: boolean
   /** People you checked in with can say they would meet you again. Off: the option is not offered to them. */
   openToMeetAgain: boolean
+  /** Your Evenings and chapters are shown to everyone in the app, not only to people you have met. */
+  openBook: boolean
+  /** Only women see more than your card. Everyone else sees the card, unless you are connected. */
+  womenSeeMore: boolean
 }
 
 /**
@@ -27,7 +31,7 @@ export interface SettingsPatch {
 }
 
 export const DEFAULT_SETTINGS: Settings = {
-  privacy: { showOnEventCards: true, openToMeetAgain: true },
+  privacy: { showOnEventCards: true, openToMeetAgain: true, openBook: false, womenSeeMore: false },
   notifications: {
     reminders: { email: true, push: true },
     squads: { email: false, push: true },

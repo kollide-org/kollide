@@ -570,3 +570,19 @@ html.lenis body {
     display: none;
   }
 }
+
+/* A ticket stub: a round notch cut from each end, where it was torn off. */
+@utility ticket-stub {
+  mask:
+    radial-gradient(circle 0.6rem at 0 50%, transparent 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 0.6rem at 100% 50%, transparent 97%, #000) right / 51% 100% no-repeat;
+}
+
+/* The date a disposable camera prints in the corner of a photo. */
+@utility film-date {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ff9a4d;
+  text-shadow: 0 0 6px rgb(255 120 40 / 0.65);
+}

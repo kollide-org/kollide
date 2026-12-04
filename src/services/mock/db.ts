@@ -9,12 +9,14 @@ import type {
   HostRating,
   Hub,
   ID,
+  EveningRecord,
   ISODateTime,
   Notification,
   Payment,
   PrivateFeedback,
   Profile,
   Refund,
+  RollPhoto,
   SafetyReport,
   Settings,
   Squad,
@@ -63,12 +65,16 @@ export interface Db {
   refunds: Refund[]
   credits: Credit[]
   notifications: Notification[]
+  /** Photos in each event's Shared Roll. */
+  rollPhotos: RollPhoto[]
+  /** Each member's Evenings: their pick of photos from one roll. */
+  evenings: EveningRecord[]
   /** Only members who changed something have an entry. Everyone else has the defaults. */
   settings: Record<ID, Settings>
 }
 
 /** Raise this whenever the shape or the seed changes, so stale browsers reseed. */
-export const DB_VERSION = 12
+export const DB_VERSION = 13
 const STORAGE_KEY = 'kollide:mock-db'
 
 let memory: Db | null = null

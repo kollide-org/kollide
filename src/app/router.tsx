@@ -72,6 +72,7 @@ export const router = createBrowserRouter([
               { path: 'squads/:squadId', lazy: () => import('@/pages/app/squad') },
               { path: 'connections', lazy: () => import('@/pages/app/connections') },
               { path: 'feedback/:eventId', lazy: () => import('@/pages/app/feedback') },
+              { path: 'rolls/:eventId', lazy: () => import('@/pages/app/roll') },
               { path: 'profile', lazy: () => import('@/pages/app/profile') },
               { path: 'profile/edit', lazy: () => import('@/pages/app/profile-edit') },
               { path: 'people/:userId', lazy: () => import('@/pages/app/person') },

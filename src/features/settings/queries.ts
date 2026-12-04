@@ -37,8 +37,11 @@ export function useUpdateSettings() {
     },
     onSuccess: (saved, patch) => {
       queryClient.setQueryData(settingsKey, saved)
-      // Event cards show fewer faces once someone leaves them.
-      if (patch.privacy) void queryClient.invalidateQueries({ queryKey: eventKeys.all })
+      // Event cards show fewer faces once someone leaves them, and who sees your Evenings may change.
+      if (patch.privacy) {
+        void queryClient.invalidateQueries({ queryKey: eventKeys.all })
+        void queryClient.invalidateQueries({ queryKey: ['memories'] })
+      }
     },
   })
 }

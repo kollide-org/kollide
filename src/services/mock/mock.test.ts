@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { promptsProblem } from '@/domain/prompts'
 
 import { isServiceError } from '../errors'
-import type { OnboardingInput } from '../types'
+import { DEFAULT_SETTINGS, type OnboardingInput } from '../types'
 
 import { mockDevTools } from './auth'
 import { getDb, useMemoryDb } from './db'
@@ -468,7 +468,7 @@ describe('settings', () => {
   it('starts from the defaults and keeps only what changed', async () => {
     await mockDevTools.signInAs('member')
     const before = await settingsService.getSettings()
-    expect(before.privacy).toEqual({ showOnEventCards: true, openToMeetAgain: true })
+    expect(before.privacy).toEqual({ showOnEventCards: true, openToMeetAgain: true, openBook: false, womenSeeMore: false })
     const after = await settingsService.updateSettings({ notifications: { squads: { email: true } } })
     expect(after.notifications.squads).toEqual({ email: true, push: true })
     expect(after.notifications.reminders).toEqual(before.notifications.reminders)
@@ -488,7 +488,7 @@ describe('settings', () => {
     await mockDevTools.signInAs('member')
     const [form] = await reviewService.listPendingFeedback()
     const person = form.people.find((candidate) => !candidate.reviewed)!
-    getDb().settings[person.userId] = { ...(await settingsService.getSettings()), privacy: { showOnEventCards: true, openToMeetAgain: false } }
+    getDb().settings[person.userId] = { ...(await settingsService.getSettings()), privacy: { ...DEFAULT_SETTINGS.privacy, openToMeetAgain: false } }
     const fresh = await reviewService.getFeedbackForm(form.eventId)
     expect(fresh.people.find((candidate) => candidate.userId === person.userId)?.openToMeetAgain).toBe(false)
     const { review, connected } = await reviewService.submitReview({

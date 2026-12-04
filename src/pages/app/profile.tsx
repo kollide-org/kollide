@@ -1,18 +1,22 @@
-import { BadgeCheck, Camera, Clock, EyeOff, Lightbulb, LogOut, Pencil } from 'lucide-react'
+import { BadgeCheck, Camera, Clock, Eye, EyeOff, Lightbulb, LogOut, Pencil, X } from 'lucide-react'
 import { useRef, useState, type ChangeEvent, type ReactNode } from 'react'
 
 import { useSession } from '@/app/providers/session-context'
 import { ErrorState } from '@/components/shared/error-state'
 import { AppLink } from '@/components/shared/app-link'
-import { PageHeader } from '@/components/shared/page-header'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { MemoriesBody, MemoriesLocked, ProfileHero } from '@/features/memories/components/memories-profile'
+import { PREVIEW_LABELS, VisibilityDialog } from '@/features/memories/components/visibility-dialog'
+import { YourRolls } from '@/features/memories/components/your-rolls'
+import { useProfileMemories } from '@/features/memories/queries'
 import { useSubmitSelfie } from '@/features/onboarding/hooks'
 import { ProfileCard } from '@/features/profile/components/profile-card'
 import { AccountStanding } from '@/features/profile/components/account-standing'
 import { AppealDialog } from '@/features/profile/components/appeal-dialog'
 import { useMyTips, useProfileCard } from '@/features/profile/queries'
-import type { ProfileCard as ProfileCardData } from '@/services'
+import type { PreviewAudience, ProfileCard as ProfileCardData } from '@/services'
 
 function Panel({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -140,73 +144,133 @@ function Tips() {
   )
 }
 
-/** Your own profile: the card as others see it, and the details only you can see. */
+/** Shown while you look at your own profile as someone else would. */
+function PreviewBanner({ audience, onStop }: { audience: PreviewAudience; onStop: () => void }) {
+  return (
+    <div role="status" className="sticky top-20 z-20 mb-4 flex items-center gap-3 rounded-2xl bg-brand-ink px-4 py-3 text-brand-antique shadow-lift">
+      <Eye className="size-5 shrink-0" aria-hidden="true" />
+      <p className="min-w-0 flex-1 text-sm">
+        Previewing as <span className="font-semibold">{PREVIEW_LABELS[audience].toLowerCase()}</span>
+      </p>
+      <Button variant="secondary" size="sm" onClick={onStop}>
+        <X aria-hidden="true" />
+        Stop preview
+      </Button>
+    </div>
+  )
+}
+
+/** Your own profile: your Evenings first, then the card as hosts see it and the details only you can see. */
 export function Component() {
   const { session, signOut } = useSession()
   const userId = session!.user.id
   const { data: card, isPending, isError, refetch } = useProfileCard(userId)
+  const [preview, setPreview] = useState<PreviewAudience | null>(null)
+  const [visibilityOpen, setVisibilityOpen] = useState(false)
+  const memories = useProfileMemories(userId, preview ?? undefined)
   const standing = card?.onHold ? 'on_hold' : session!.user.status
+
+  const actions = preview ? null : (
+    <>
+      <Button variant="secondary" size="sm" className="bg-card/85 backdrop-blur-sm" onClick={() => setVisibilityOpen(true)}>
+        <Eye aria-hidden="true" />
+        Who sees what
+      </Button>
+      <Button variant="secondary" size="sm" className="bg-card/85 backdrop-blur-sm" asChild>
+        <AppLink to="/app/profile/edit">
+          <Pencil aria-hidden="true" />
+          Edit profile
+        </AppLink>
+      </Button>
+    </>
+  )
 
   return (
     <>
       <title>Your profile · Kollide</title>
-      <PageHeader
-        eyebrow="Profile"
-        title="How others see you"
-        description="This is the card hosts and squads see when you ask to join."
-        action={
-          <Button variant="outline" asChild>
-            <AppLink to="/app/profile/edit">
-              <Pencil aria-hidden="true" />
-              Edit profile
-            </AppLink>
-          </Button>
-        }
-      />
 
       {standing === 'on_hold' || standing === 'suspended' ? (
-        <div className="mt-10">
+        <div className="mb-8">
           <AccountStanding status={standing} />
         </div>
       ) : null}
 
-      <div className="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-14">
-        {isPending ? (
-          <Skeleton className="aspect-[4/7] w-full rounded-3xl" />
-        ) : isError ? (
-          <ErrorState onRetry={() => void refetch()} />
-        ) : (
-          <ProfileCard card={card} own />
-        )}
+      {preview ? <PreviewBanner audience={preview} onStop={() => setPreview(null)} /> : null}
 
-        <div className="grid gap-5 lg:sticky lg:top-28">
-          {card ? <Reliability card={card} /> : <Skeleton className="h-36 rounded-2xl" />}
-          <Tips />
-          {card ? <Verification card={card} /> : <Skeleton className="h-44 rounded-2xl" />}
+      {isPending ? (
+        <Skeleton className="h-52 rounded-3xl sm:h-72" />
+      ) : isError ? (
+        <ErrorState headingLevel="h1" onRetry={() => void refetch()} />
+      ) : (
+        <ProfileHero card={card} memories={memories.data} viewerId={userId} actions={actions} />
+      )}
 
-          <Panel title="Only you can see this">
-            <dl className="grid gap-3">
-              <div>
-                <dt className="text-sm text-muted-foreground">Email</dt>
-                <dd className="font-medium break-all">{session?.user.email}</dd>
-              </div>
-              <div>
-                <dt className="text-sm text-muted-foreground">Mobile number</dt>
-                <dd className="font-medium">{session?.user.phone ?? 'Not added'}</dd>
-              </div>
-            </dl>
-            <p className="mt-4 flex items-start gap-2 text-sm text-muted-foreground">
-              <EyeOff className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-              Your last name, phone number, email and date of birth are never shown to other members.
-            </p>
-          </Panel>
+      <Tabs defaultValue="evenings" className="mt-10 gap-8">
+        <TabsList className="self-start">
+          <TabsTrigger value="evenings">Evenings</TabsTrigger>
+          <TabsTrigger value="card">Your card</TabsTrigger>
+        </TabsList>
 
-          <Button variant="ghost" className="justify-self-start" onClick={() => void signOut()}>
-            <LogOut aria-hidden="true" />
-            Sign out
-          </Button>
-        </div>
-      </div>
+        <TabsContent value="evenings" className="grid min-w-0 grid-cols-1 gap-10">
+          {preview ? null : <YourRolls />}
+          {memories.isPending ? (
+            <div role="status" aria-label="Loading your Evenings" className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+              {Array.from({ length: 3 }, (_, index) => (
+                <Skeleton key={index} className="aspect-[4/5] rounded-sm" />
+              ))}
+            </div>
+          ) : memories.isError ? (
+            <ErrorState onRetry={() => void memories.refetch()} />
+          ) : memories.data.access === 'card' ? (
+            <MemoriesLocked memories={memories.data} />
+          ) : (
+            <MemoriesBody memories={memories.data} viewerId={userId} own={!preview} />
+          )}
+        </TabsContent>
+
+        <TabsContent value="card">
+          <p className="mb-6 max-w-2xl text-lead text-muted-foreground">This is the card hosts and squads see when you ask to join. Everyone on Kollide can see it.</p>
+          <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-14">
+            {isPending ? (
+              <Skeleton className="aspect-[4/7] w-full rounded-3xl" />
+            ) : isError ? (
+              <ErrorState onRetry={() => void refetch()} />
+            ) : (
+              <ProfileCard card={card} own />
+            )}
+
+            <div className="grid gap-5 lg:sticky lg:top-28">
+              {card ? <Reliability card={card} /> : <Skeleton className="h-36 rounded-2xl" />}
+              <Tips />
+              {card ? <Verification card={card} /> : <Skeleton className="h-44 rounded-2xl" />}
+
+              <Panel title="Only you can see this">
+                <dl className="grid gap-3">
+                  <div>
+                    <dt className="text-sm text-muted-foreground">Email</dt>
+                    <dd className="font-medium break-all">{session?.user.email}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-sm text-muted-foreground">Mobile number</dt>
+                    <dd className="font-medium">{session?.user.phone ?? 'Not added'}</dd>
+                  </div>
+                </dl>
+                <p className="mt-4 flex items-start gap-2 text-sm text-muted-foreground">
+                  <EyeOff className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                  Your last name, phone number, email and date of birth are never shown to other members.
+                </p>
+              </Panel>
+
+              <Button variant="ghost" className="justify-self-start" onClick={() => void signOut()}>
+                <LogOut aria-hidden="true" />
+                Sign out
+              </Button>
+            </div>
+          </div>
+        </TabsContent>
+      </Tabs>
+
+      <VisibilityDialog open={visibilityOpen} onOpenChange={setVisibilityOpen} onPreview={setPreview} />
     </>
   )
 }

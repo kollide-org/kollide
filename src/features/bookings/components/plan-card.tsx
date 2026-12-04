@@ -1,4 +1,4 @@
-import { ArrowUpRight, MapPin, MessageCircleHeart, Ticket } from 'lucide-react'
+import { Aperture, ArrowUpRight, MapPin, MessageCircleHeart, Ticket } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import { AppLink } from '@/components/shared/app-link'
@@ -58,7 +58,7 @@ function describe(plan: BookingWithEvent, payment: Payment | undefined, now: num
     case 'declined':
       return { text: `${host} couldn’t fit everyone in this time.`, actions: ['similar'] }
     case 'attended':
-      return { text: 'You went.', actions: plan.feedbackOpen ? ['feedback'] : [] }
+      return { text: 'You went.', actions: plan.feedbackOpen ? ['feedback', 'roll'] : ['roll'] }
     case 'no_show':
       return { text: 'You were booked but didn’t make it.', actions: [] }
     case 'cancelled':
@@ -89,6 +89,15 @@ export function PlanCard({ plan, payment, onAction, onShowTicket, now }: PlanCar
             <AppLink to={`/app/feedback/${plan.event.id}`}>
               <MessageCircleHeart aria-hidden="true" />
               Give feedback
+            </AppLink>
+          </Button>
+        )
+      case 'roll':
+        return (
+          <Button key="roll" asChild variant="ghost" size="sm">
+            <AppLink to={`/app/rolls/${plan.event.id}`}>
+              <Aperture aria-hidden="true" />
+              Shared Roll
             </AppLink>
           </Button>
         )
