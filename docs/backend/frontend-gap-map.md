@@ -10,6 +10,15 @@ What `main`'s backend (Supabase migrations B0–B9, `workers/api`) already suppo
 | 🟡 | The backend does most of it. A migration or function change is needed for the fields or rules the frontend has. |
 | 🔴 | Nothing in the backend yet. |
 
+## Progress
+
+Decisions (4 Dec 2026): Settings and Memories are built before launch; paid events show "Book on the partner's site" (no checkout with the real backend).
+
+| Step | Branch | State |
+|---|---|---|
+| 1. Foundation: Supabase client, Worker calls, image upload, real auth | `be/a1-foundation` | Done. `src/services/real/{client,api,errors,upload,reference,profile-map,auth}.ts`, `/auth/callback`. Profile fields that need step 2 (city, zone, language levels, workplace, alt text, game prompts) are filled with defaults in `profile-map.ts`. |
+| 2. Shared differences migration | | Next |
+
 ## Summary
 
 | Area | Methods | ✅ | 🟡 | 🔴 |
