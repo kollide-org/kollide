@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 
-import { authService } from '@/services'
+import { authService, onSessionChange } from '@/services'
 
 import { SESSION_QUERY_KEY, SessionContext, type SessionContextValue } from './session-context'
 
@@ -21,6 +21,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     staleTime: Infinity,
     enabled: painted,
   })
+
+  // Real sign-in can also happen outside the app's own calls: back from Google, in another
+  // tab, or a session that expires. Ask again whenever the auth service says so.
+  useEffect(
+    () => onSessionChange(() => void queryClient.invalidateQueries({ queryKey: SESSION_QUERY_KEY })),
+    [queryClient],
+  )
 
   const signOut = useCallback(async () => {
     await authService.signOut()

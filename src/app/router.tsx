@@ -53,6 +53,7 @@ export const router = createBrowserRouter([
         children: [
           { path: 'sign-in', lazy: () => import('@/pages/auth/sign-in') },
           { path: 'sign-in/code', lazy: () => import('@/pages/auth/sign-in-code') },
+          { path: 'auth/callback', lazy: () => import('@/pages/auth/auth-callback') },
         ],
       },
       { path: 'onboarding/:step?', lazy: () => import('@/pages/onboarding') },

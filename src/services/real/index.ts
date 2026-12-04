@@ -1,13 +1,12 @@
 import { ServiceError } from '../errors'
 import type { Services } from '../interfaces'
+import { realAuthService } from './auth'
 
 /**
- * Where the real backend plugs in.
+ * The real backend: Supabase (`./client`) and the Worker (`./api`).
  *
- * Nothing is decided about the backend yet, so every method here rejects with
- * `not_implemented`. To connect one, replace each placeholder with an object
- * that implements the matching interface in `../interfaces`, for example
- * `authService: createHttpAuthService(apiClient)`. No component changes.
+ * Services are connected one area at a time (docs/backend/frontend-gap-map.md). Until a
+ * service is connected, each of its methods rejects with `not_implemented`.
  */
 function notImplemented<T extends object>(name: string): T {
   return new Proxy({} as T, {
@@ -17,7 +16,7 @@ function notImplemented<T extends object>(name: string): T {
 }
 
 export const realServices: Services = {
-  authService: notImplemented('authService'),
+  authService: realAuthService,
   profileService: notImplemented('profileService'),
   eventService: notImplemented('eventService'),
   bookingService: notImplemented('bookingService'),

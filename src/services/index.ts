@@ -33,6 +33,22 @@ function lazy<K extends keyof Services>(name: K): Services[K] {
 }
 
 export const authService = lazy('authService')
+
+/**
+ * Calls `listener` when someone signs in or out outside the app's own calls (back from Google,
+ * another tab, an expired session). Returns a function that stops it. Does nothing with the mock.
+ */
+export function onSessionChange(listener: () => void): () => void {
+  let stop: (() => void) | undefined
+  let stopped = false
+  void loadServices().then((services) => {
+    if (!stopped) stop = services.authService.onSessionChange?.(listener)
+  })
+  return () => {
+    stopped = true
+    stop?.()
+  }
+}
 export const profileService = lazy('profileService')
 export const eventService = lazy('eventService')
 export const bookingService = lazy('bookingService')
